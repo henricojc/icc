@@ -1,0 +1,36 @@
+Nome: Henrico José Cornelio
+Matrícula: GRR20234398
+
+*Descrição do programa*
+
+Este programa resolve equações diferenciais ordinárias (EDOs) lineares de segunda ordem com condições de contorno utilizando o método de diferenças finitas. Ele suporta múltiplos conjuntos de coeficientes da função r(x) para reutilizar a fatoração LU e economizar operações.
+
+O programa utiliza a biblioteca LIKWID para medir desempenho de ponto flutuante.
+
+---
+
+*Funcionalidades implementadas*
+
+- Leitura dos parâmetros da EDO e condições de contorno.
+- Leitura de vários conjuntos de coeficientes r1, r2, r3, r4 para a função r(x) = r1x + r2x^2 + r3cos(x) + r4e^x.
+- Fatoração LU feita apenas uma vez.
+- Reutilização da fatoração LU para resolver rapidamente os sistemas com novos vetores B.
+- Medição de desempenho com LIKWID por EDO resolvida individualmente.
+
+---
+
+*Limitações conhecidas*
+
+- O programa não trata EDOs com coeficientes variáveis para p(x), q(x), ou r(x). Eles devem ser constantes ou dependentes apenas de x, de forma explícita.
+- O programa supõe que a matriz resultante é tridiagonal com estrutura fixa. Casos em que essa estrutura não é preservada não são suportados.
+- O programa não realiza verificação de estabilidade numérica ou validação rigorosa dos coeficientes inseridos.
+
+---
+
+*Compilação e execução*
+
+make all 
+
+Para executar com medição de desempenho:
+
+./run_likwid.sh <entrada.dat>
